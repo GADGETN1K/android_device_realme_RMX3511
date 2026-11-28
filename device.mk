@@ -241,3 +241,6 @@ $(call inherit-product, vendor/realme/RMX3511/RMX3511-vendor.mk)
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/fstab.enableswap:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.enableswap
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/bin/init.kernel_tuning.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.kernel_tuning.sh \
+    $(LOCAL_PATH)/rootdir/etc/init/init.rmx3511.kernel_tuning.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.rmx3511.kernel_tuning.rc

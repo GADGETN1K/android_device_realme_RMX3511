@@ -1,0 +1,6 @@
+# RMX3511 runtime kernel tuning
+# /vendor/bin/init.kernel_tuning.sh runs via sh (no exec bit needed on the
+# copy_files'd file) and every write inside is guarded.
+
+on property:sys.boot_completed=1
+    exec_background - root root -- /system/bin/sh /vendor/bin/init.kernel_tuning.sh
