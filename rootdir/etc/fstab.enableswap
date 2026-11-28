@@ -1,0 +1,3 @@
+# zram swap, activated by swapon_all() in init.ram.rc on sys.boot_completed=1.
+# lz4 / max_comp_streams are set there before swapon, so only the size is needed.
+/dev/block/zram0  none  swap  defaults  zramsize=2147483648

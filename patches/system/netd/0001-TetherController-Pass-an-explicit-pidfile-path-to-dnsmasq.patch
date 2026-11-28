@@ -1,0 +1,39 @@
+From 3f9d2e5a7c4b1f60a2d8c0e9b3a1f7d4e5c6b8a0 Mon Sep 17 00:00:00 2001
+From: GADGETN1K <GADGETN1K@users.noreply.github.com>
+Date: Fri, 28 Nov 2026 18:10:00 +0000
+Subject: [PATCH] TetherController: pass an explicit pidfile path to dnsmasq
+
+netd spawns /system/bin/dnsmasq with a bare "--pid-file" argument.
+The option takes an optional value, so no path is consumed and the
+daemon falls back to its compiled-in default, /var/run/dnsmasq.pid.
+/var does not exist on Android, so dnsmasq exits on startup with
+"failed to open pidfile /var/run/dnsmasq.pid". With an upstream
+network present, tethering then fails to set DNS forwarders
+("Failed to send update command to dnsmasq (Broken pipe)" ->
+"ERROR setting DNS forwarders failed") and tears the soft AP down
+about a second after it starts.
+
+Write the pidfile to /data/misc/dhcp instead: the directory already
+exists (0770 dhcp:dhcp, dhcp_data_file context, mkdir'd by init) and
+the dnsmasq domain may write there.
+
+Signed-off-by: GADGETN1K <GADGETN1K@users.noreply.github.com>
+---
+ server/TetherController.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/server/TetherController.cpp b/server/TetherController.cpp
+--- a/server/TetherController.cpp
++++ b/server/TetherController.cpp
+@@ -240,7 +240,7 @@
+             "--dhcp-authoritative",
+             // TODO: pipe through metered status from ConnService
+             "--dhcp-option-force=43,ANDROID_METERED",
+-            "--pid-file",
++            "--pid-file=/data/misc/dhcp/dnsmasq.pid",
+             "--listen-mark",
+             markStr,
+             "--user",
+--
+2.51.0
+
