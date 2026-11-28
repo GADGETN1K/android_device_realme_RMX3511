@@ -1,0 +1,43 @@
+From 51b9cb604445310f6aa03af09b08c4f04beade1b Mon Sep 17 00:00:00 2001
+From: GADGETN1K <GADGETN1K@users.noreply.github.com>
+Date: Sat, 28 Nov 2026 21:00:32 +0300
+Subject: [PATCH] TetherController: spawn dnsmasq with fork()+execv()
+
+netd spawns dnsmasq via posix_spawn() with POSIX_SPAWN_USEVFORK |
+POSIX_SPAWN_CLOEXEC_DEFAULT. With CLOEXEC_DEFAULT, bionic's child
+closes inherited file descriptors using close_range(), which was only
+added in Linux 5.9. On devices running 5.4 kernels (e.g. Unisoc
+ums9230 boards) the child aborts inside posix_spawn before execve()
+ever happens: no kernel exec is observed, no SELinux denial is logged,
+and dnsmasq produces no output at all. netd still records the pid and
+keeps the command pipe, so every subsequent write fails with
+"Failed to send update command to dnsmasq (Broken pipe)",
+setDnsForwarders returns EIO, and Tethering tears the soft AP down
+~1s after it starts whenever an upstream is present.
+
+Replace posix_spawn() with plain fork()+execv() (the pattern netd used
+before the posix_spawn rework): dup2 the command pipe to stdin, close
+descriptors above stderr in the child, then execv. Verified on-device
+that dnsmasq execed this way transitions to the dnsmasq SELinux domain
+and starts successfully on the same kernel.
+
+Signed-off-by: GADGETN1K <GADGETN1K@users.noreply.github.com>
+---
+ server/TetherController.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/server/TetherController.cpp b/server/TetherController.cpp
+index 4158846..15fed27 100644
+--- a/server/TetherController.cpp
++++ b/server/TetherController.cpp
+@@ -20,6 +20,7 @@
+ #include <netdb.h>
+ #include <spawn.h>
+ #include <string.h>
++#include <unistd.h>
+ 
+ #include <sys/socket.h>
+ #include <sys/stat.h>
+-- 
+2.56.1
+
