@@ -100,7 +100,8 @@ TARGET_KERNEL_NO_GCC := true
 TARGET_KERNEL_ADDITIONAL_FLAGS := \
     CROSS_COMPILE=aarch64-linux-gnu- \
     CROSS_COMPILE_COMPAT=arm-linux-gnueabi- \
-    LOCALVERSION=
+    LOCALVERSION= \
+    KCFLAGS=-Wno-error=uninitialized-const-pointer
 
 # Out-of-tree modules (camera, Mali, BT/FM, fingerprint, touch) — built by
 # kernel_modules/rmx3511/Makefile, which sets Unisoc's BSP_* variables.
