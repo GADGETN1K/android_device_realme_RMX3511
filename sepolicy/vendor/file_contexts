@@ -159,7 +159,6 @@
 /mnt/vendor/wcn(/.*)?    u:object_r:cali_save_file:s0
 /dev/block/loop[0-28]*   u:object_r:loop_device:s0
 /persist/silead(/.*)? u:object_r:silead_fpd_data_file:s0
-/system/bin/fsck.exfat     u:object_r:fsck_exec:s0
 /dev/vbc_turning[0-9]*           u:object_r:spipe_device:s0
 /data/vendor/nfc(/.*)? u:object_r:nfc_vendor_data_file:s0
 /mnt/vendor/socko(/.*)?      u:object_r:vendor_file:s0
