@@ -1453,7 +1453,6 @@ allow init hal_aprd_default:process { transition };
 allow init hal_aprd_default:process { siginh rlimitinh };
 type_transition init hal_aprd_default_exec:process hal_aprd_default;
 allow crash_dump kmsg_debug_device:chr_file { append };
-allow dumpstate vold:binder { call };
 allow dumpstate prod_file:dir { getattr search };
 allow dumpstate debugfs_binder:file { read open };
 allow dumpstate debugfs_mmc:dir { search };
