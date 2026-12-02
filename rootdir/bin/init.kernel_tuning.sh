@@ -3,18 +3,6 @@
 # init.rmx3511.kernel_tuning.rc). Every write is guarded so a missing
 # node never aborts the script.
 
-# schedutil: ramp up fast, ramp down slowly on every cluster
-for policy in /sys/devices/system/cpu/cpufreq/policy*; do
-    [ -d "$policy/schedutil" ] || continue
-    echo 200 > "$policy/schedutil/up_rate_limit_us" 2>/dev/null
-    echo 40000 > "$policy/schedutil/down_rate_limit_us" 2>/dev/null
-done
-
-# uclamp: guarantee some capacity for foreground (top-app) tasks
-if [ -f /dev/cpuctl/top-app/cpu.uclamp.min ]; then
-    echo 40 > /dev/cpuctl/top-app/cpu.uclamp.min 2>/dev/null
-fi
-
 # eMMC: bigger readahead + lowest-latency scheduler available
 for blk in /sys/block/mmcblk*; do
     case "$blk" in
