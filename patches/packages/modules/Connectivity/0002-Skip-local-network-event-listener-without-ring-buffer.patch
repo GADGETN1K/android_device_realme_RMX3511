@@ -1,0 +1,20 @@
+From: Codex <codex@localhost>
+Subject: [PATCH] Skip local network event listener without its ring buffer
+
+Android 17 starts the local network event listener even when the kernel
+does not provide its BPF ring buffer. Skip listener construction when
+the map has not been pinned, leaving the BPF permission checks intact.
+---
+diff --git a/service/src/com/android/server/ConnectivityService.java b/service/src/com/android/server/ConnectivityService.java
+--- a/service/src/com/android/server/ConnectivityService.java
++++ b/service/src/com/android/server/ConnectivityService.java
+@@ -2658,5 +2658,8 @@
+-        if (mDeps.isAtLeastB()) {
++        // The BPF loader only pins the listener's ring buffer on supported kernels.
++        if (mDeps.isAtLeastB() && new java.io.File(
++                "/sys/fs/bpf/netd_shared/map_netd_local_net_note_op_ringbuf")
++                .exists()) {
+             mLocalNetEventListener = mDeps.getLocalNetEventListener(
+                     mContext,
+                     mHandler.getLooper(),
+                     mBpfNetMaps.isLocalNetMetricsEnabled(),

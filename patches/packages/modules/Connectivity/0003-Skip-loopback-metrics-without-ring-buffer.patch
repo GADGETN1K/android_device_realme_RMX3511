@@ -1,0 +1,18 @@
+From: Codex <codex@localhost>
+Subject: [PATCH] Skip loopback metrics without its BPF ring buffer
+
+The loopback metrics consumer aborts system_server if the loader has
+not pinned its ring buffer. Check for the map before starting the
+consumer, leaving the existing network rules and feature flags intact.
+---
+diff --git a/service/src/com/android/server/ConnectivityService.java b/service/src/com/android/server/ConnectivityService.java
+--- a/service/src/com/android/server/ConnectivityService.java
++++ b/service/src/com/android/server/ConnectivityService.java
+@@ -5140,3 +5140,6 @@
+-        if (mBpfNetMaps.isLoopbackAccessMetricsEnabled()) {
++        // The loader may skip the ring buffer on older kernels.
++        if (mBpfNetMaps.isLoopbackAccessMetricsEnabled() && new java.io.File(
++                "/sys/fs/bpf/netd_shared/map_netd_loopback_access_ringbuf")
++                .exists()) {
+             BpfEventPoller.nativeInitLoopbackEventConsumer();
+         }

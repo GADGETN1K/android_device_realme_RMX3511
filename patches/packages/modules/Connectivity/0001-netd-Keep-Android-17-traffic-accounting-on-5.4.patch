@@ -1,0 +1,45 @@
+From: Codex <codex@localhost>
+Subject: [PATCH] netd: Keep Android 17 traffic accounting on 5.4
+
+The Android 17 loader skips both 5.4 traffic-accounting programs
+because their Android API ranges end before API 37.0. Keep the 25Q2
+implementation for Android 17.0 on 5.4 kernels without changing
+program selection on newer kernels or older Android versions.
+
+---
+ bpf/progs/netd.c |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/bpf/progs/netd.c b/bpf/progs/netd.c
+--- a/bpf/progs/netd.c
++++ b/bpf/progs/netd.c
+@@ -1004,7 +1004,13 @@
+ // Android 25Q2/25Q3 5.4 (localnet protection)
+ DEFINE_NETD_BPF_PROG_RANGES(ingress, stats, 5_4, 5_10, 25Q2, 25Q4)
+ (struct __sk_buff* skb) {
+     return bpf_traffic_account(skb, INGRESS, KVER_5_4, API(25Q2));
+ }
+-
++
++// Keep the Android 25Q2 traffic-accounting program for Android 17 on 5.4.
++DEFINE_NETD_BPF_PROG_RANGES(ingress, stats, 5_4, 5_10, 26Q2, 26Q3)
++(struct __sk_buff* skb) {
++    return bpf_traffic_account(skb, INGRESS, KVER_5_4, API(25Q2));
++}
++
+ // Android U/V 5.10+ (tracing)
+@@ -1060,7 +1066,13 @@
+ // Android 25Q2/25Q3 5.4 (localnet protection)
+ DEFINE_NETD_BPF_PROG_RANGES(egress, stats, 5_4, 5_10, 25Q2, 25Q4)
+ (struct __sk_buff* skb) {
+     return bpf_traffic_account(skb, EGRESS, KVER_5_4, API(25Q2));
+ }
+-
++
++// Keep the Android 25Q2 traffic-accounting program for Android 17 on 5.4.
++DEFINE_NETD_BPF_PROG_RANGES(egress, stats, 5_4, 5_10, 26Q2, 26Q3)
++(struct __sk_buff* skb) {
++    return bpf_traffic_account(skb, EGRESS, KVER_5_4, API(25Q2));
++}
++
+ // Android U/V 5.10+ (tracing)
