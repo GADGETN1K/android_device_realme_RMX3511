@@ -1,0 +1,40 @@
+From: GADGETN1K <playgadgetnik@gmail.com>
+Subject: [PATCH] SystemUI: Allow a device offset for the DynamicBar chip
+
+Allow devices with a central cutout to lower the compact status-bar chip.
+Apply the offset to the measured chip so expanded animations use its actual
+position. Keep the existing layout for devices without a resource override.
+---
+diff --git a/packages/SystemUI/res/values/dynamic_bar_offsets.xml b/packages/SystemUI/res/values/dynamic_bar_offsets.xml
+new file mode 100644
+--- /dev/null
++++ b/packages/SystemUI/res/values/dynamic_bar_offsets.xml
+@@ -0,0 +1,4 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <dimen name="ax_dynamic_bar_chip_vertical_offset">0dp</dimen>
++</resources>
+diff --git a/packages/SystemUI/src/com/android/systemui/axdynamicbar/ui/compose/AxDynamicBarChip.kt b/packages/SystemUI/src/com/android/systemui/axdynamicbar/ui/compose/AxDynamicBarChip.kt
+--- a/packages/SystemUI/src/com/android/systemui/axdynamicbar/ui/compose/AxDynamicBarChip.kt
++++ b/packages/SystemUI/src/com/android/systemui/axdynamicbar/ui/compose/AxDynamicBarChip.kt
+@@ -20,4 +20,5 @@
+ import androidx.compose.foundation.layout.fillMaxHeight
+ import androidx.compose.foundation.layout.height
++import androidx.compose.foundation.layout.offset
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+@@ -238,7 +239,13 @@
+                     modifier = Modifier.fillMaxHeight(),
+                     contentAlignment = Alignment.Center,
+                 ) {
+-                  Box(contentAlignment = Alignment.Center) {
++                  Box(
++                      modifier = Modifier.offset(
++                          y = if (isOnKeyguard) 0.dp
++                              else dimensionResource(R.dimen.ax_dynamic_bar_chip_vertical_offset),
++                      ),
++                      contentAlignment = Alignment.Center,
++                  ) {
+                     Row(
+                         modifier =
+                             Modifier.onGloballyPositioned {

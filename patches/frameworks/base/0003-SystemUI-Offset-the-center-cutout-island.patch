@@ -1,0 +1,65 @@
+From: GADGETN1K <playgadgetnik@gmail.com>
+Subject: [PATCH] SystemUI: Apply the device offset to the center island host
+
+Apply the offset after the top-edge clamp and include it in the morph
+estimate. Keep the compact chip layout for other placements.
+---
+diff --git a/packages/SystemUI/src/com/android/systemui/axdynamicbar/ui/compose/AxDynamicBarChip.kt b/packages/SystemUI/src/com/android/systemui/axdynamicbar/ui/compose/AxDynamicBarChip.kt
+--- a/packages/SystemUI/src/com/android/systemui/axdynamicbar/ui/compose/AxDynamicBarChip.kt
++++ b/packages/SystemUI/src/com/android/systemui/axdynamicbar/ui/compose/AxDynamicBarChip.kt
+@@ -20,5 +20,4 @@
+ import androidx.compose.foundation.layout.fillMaxHeight
+ import androidx.compose.foundation.layout.height
+-import androidx.compose.foundation.layout.offset
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+@@ -239,13 +238,7 @@
+                     modifier = Modifier.fillMaxHeight(),
+                     contentAlignment = Alignment.Center,
+                 ) {
+-                  Box(
+-                      modifier = Modifier.offset(
+-                          y = if (isOnKeyguard) 0.dp
+-                              else dimensionResource(R.dimen.ax_dynamic_bar_chip_vertical_offset),
+-                      ),
+-                      contentAlignment = Alignment.Center,
+-                  ) {
++                  Box(contentAlignment = Alignment.Center) {
+                     Row(
+                         modifier =
+                             Modifier.onGloballyPositioned {
+diff --git a/packages/SystemUI/src/com/android/systemui/axdynamicbar/ui/compose/AxDynamicBarIsland.kt b/packages/SystemUI/src/com/android/systemui/axdynamicbar/ui/compose/AxDynamicBarIsland.kt
+--- a/packages/SystemUI/src/com/android/systemui/axdynamicbar/ui/compose/AxDynamicBarIsland.kt
++++ b/packages/SystemUI/src/com/android/systemui/axdynamicbar/ui/compose/AxDynamicBarIsland.kt
+@@ -84,2 +84,3 @@
+ import com.android.systemui.axdynamicbar.ui.AxDynamicBarChipViewModel
++import androidx.compose.ui.res.dimensionResource
+ import androidx.compose.ui.res.stringResource
+@@ -130,4 +131,6 @@
+     val density = LocalDensity.current
+-    DisposableEffect(hole, density) {
+-        viewModel.setIslandMorphEstimate(islandEstimate(hole, density))
++    val verticalOffset = dimensionResource(R.dimen.ax_dynamic_bar_chip_vertical_offset)
++    val verticalOffsetPx = with(density) { verticalOffset.roundToPx() }
++    DisposableEffect(hole, density, verticalOffsetPx) {
++        viewModel.setIslandMorphEstimate(islandEstimate(hole, density, verticalOffsetPx))
+         onDispose { viewModel.setIslandMorphEstimate(null) }
+@@ -144,3 +147,3 @@
+                     translationY = (hole.exactCenterY() - placed.center.y)
+-                        .coerceAtLeast(-placed.top)
++                        .coerceAtLeast(-placed.top) + verticalOffsetPx
+                 },
+@@ -151,3 +154,7 @@
+ // A typical island around the hole, for when no pill has been laid out yet.
+-private fun islandEstimate(hole: Rect, density: androidx.compose.ui.unit.Density): Rect =
++private fun islandEstimate(
++    hole: Rect,
++    density: androidx.compose.ui.unit.Density,
++    verticalOffsetPx: Int,
++): Rect =
+     with(density) {
+@@ -158,3 +165,3 @@
+         val left = hole.centerX() - width / 2
+-        val top = (hole.centerY() - height / 2).coerceAtLeast(0)
++        val top = (hole.centerY() - height / 2).coerceAtLeast(0) + verticalOffsetPx
+         Rect(left, top, left + width, top + height)
