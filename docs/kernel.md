@@ -9,7 +9,7 @@ vendor_boot, the rest in `vendor_dlkm`.
 ## Source
 
 [GADGETN1K/android_kernel_realme_RMX3511](https://github.com/GADGETN1K/android_kernel_realme_RMX3511),
-branch `16.0`: a fork of
+branch `17.0`: based on the `16.0` fork of
 `realme-kernel-opensource/realme_C31_C33_C35_narzo50A-Prime-AndroidT-NEW-kernel-source`
 (android12-5.4 KMI branch at 5.4.254) with, on top:
 
