@@ -3,13 +3,13 @@
     "repository": "GADGETN1K/android_kernel_realme_RMX3511",
     "target_path": "kernel/realme/RMX3511",
     "remote": "github",
-    "branch": "16.0"
+    "branch": "17.0"
   },
   {
     "repository": "GADGETN1K/proprietary_vendor_realme_RMX3511",
     "target_path": "vendor/realme/RMX3511",
     "remote": "github",
-    "branch": "16.0"
+    "branch": "17.0"
   },
   {
     "repository": "crdroidandroid/android_hardware_dolby",

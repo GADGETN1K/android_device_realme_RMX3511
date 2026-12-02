@@ -20,7 +20,7 @@
 Dependencies (`lineage.dependencies` / `crdroid.dependencies`):
 
 - [GADGETN1K/android_kernel_realme_RMX3511](https://github.com/GADGETN1K/android_kernel_realme_RMX3511), branch `17.0`
-- [GADGETN1K/proprietary_vendor_realme_RMX3511](https://github.com/GADGETN1K/proprietary_vendor_realme_RMX3511), branch `16.0`
+- [GADGETN1K/proprietary_vendor_realme_RMX3511](https://github.com/GADGETN1K/proprietary_vendor_realme_RMX3511), branch `17.0`
 
 ## Status
 
