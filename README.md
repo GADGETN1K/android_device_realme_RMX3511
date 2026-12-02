@@ -20,4 +20,4 @@ The realme C35 was released in 2022.
 
 ## Device Picture
 
-[![realme C35](https://fdn2.gsmarena.com/vv/bigpic/realme-c35.jpg)](https://www.gsmarena.com/realme_c35-pictures-11353.php)
+[![realme C35 in Glowing Green, front and back](https://storage.comprasmartphone.com/smartphones/realme-c35.png)](https://comprasmartphone.com/telefonos/realme-c35)
