@@ -232,6 +232,7 @@
 /dev/pmsys               u:object_r:loader_device:s0
 /dev/chsys               u:object_r:loader_device:s0
 /dev/mali0              u:object_r:gpu_device:s0
+/dev/ion                u:object_r:ion_device:s0
 /dev/vdsp0          u:object_r:dev_vdsp:s0
 /dev/rpmb0				u:object_r:mmcblk_device:s0
 /dev/pn54x             u:object_r:nfc_device:s0

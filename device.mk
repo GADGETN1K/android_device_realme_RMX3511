@@ -9,6 +9,9 @@ LOCAL_PATH := device/realme/RMX3511
 # Shipped with Android 11 (realme UI 2.0)
 PRODUCT_SHIPPING_API_LEVEL := 30
 
+# The stock Mali gralloc allocates buffers through the ION device.
+$(call soong_config_set_bool,libion,legacy_impl,true)
+
 # ART userfaultfd GC. The build cannot infer it from our kernel version
 # string (no -android12- suffix), but android12-5.4 has MREMAP_DONTUNMAP and
 # userfaultfd minor faults backported, and ART falls back at runtime anyway.

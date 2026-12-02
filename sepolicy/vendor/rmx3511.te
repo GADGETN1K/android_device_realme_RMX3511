@@ -152,3 +152,18 @@ get_prop(hal_camera_default, vendor_fdtop_prop)
 
 # Harmless on this kernel: dmabuf fs is unlabelled, surfaceflinger only stats it
 dontaudit surfaceflinger unlabeled:filesystem getattr;
+
+# The stock graphics allocator opens ION read-only and uses allocation ioctls.
+allow hal_graphics_allocator_default ion_device:chr_file { getattr open read ioctl };
+
+# Codec2 uses the legacy ION allocator when DMA-BUF heaps are unavailable.
+allow mediaswcodec ion_device:chr_file { getattr open read ioctl };
+
+# The stock graphics stack probes ION from SurfaceFlinger.
+allow surfaceflinger ion_device:chr_file { getattr open read ioctl };
+
+# Framework MediaCodec also uses the legacy ION allocator in system_server.
+allow system_server ion_device:chr_file { getattr open read ioctl };
+
+# The stock camera HAL allocates preview and capture buffers through MemIon.
+allow hal_camera_default ion_device:chr_file { getattr open read write ioctl };
