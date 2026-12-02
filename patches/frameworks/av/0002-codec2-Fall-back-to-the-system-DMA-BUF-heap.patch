@@ -1,0 +1,24 @@
+From RMX3511 <playgadgetnik@gmail.com>
+From: GADGETN1K <playgadgetnik@gmail.com>
+Subject: [PATCH] codec2: Fall back to the system DMA-BUF heap
+
+Use the system heap for CPU-only allocations when a legacy component
+store rejects the DMA-BUF usage parameter.
+
+---
+diff --git a/media/codec2/vndk/C2Store.cpp b/media/codec2/vndk/C2Store.cpp
+--- a/media/codec2/vndk/C2Store.cpp
++++ b/media/codec2/vndk/C2Store.cpp
+@@ -352,4 +352,12 @@ void UseComponentStoreForDmaBufAllocator(const std::shared_ptr<C2DmaBufAllocator
+             c2_status_t res = store->config_sm({&*usageInfo}, &failures);
++            // Legacy stores may only implement the ION usage parameter.
++            constexpr uint64_t kCpuUsage = C2MemoryUsage::CPU_READ | C2MemoryUsage::CPU_WRITE;
++            if (res == C2_BAD_INDEX &&
++                (usage.expected & ~kCpuUsage) == 0) {
++                *heapName = "system";
++                *flags = 0;
++                return C2_OK;
++            }
+             if (res == C2_OK) {
+                 *heapName = C2String(usageInfo->m.heapName);
+                 *flags = usageInfo->m.allocFlags;

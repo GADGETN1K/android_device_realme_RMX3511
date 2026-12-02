@@ -1,0 +1,38 @@
+From RMX3511 <playgadgetnik@gmail.com>
+From: GADGETN1K <playgadgetnik@gmail.com>
+Subject: [PATCH] codec2: Reject uninitialized ION allocators
+
+Return an allocation error when opening ION fails, before Codec2 uses
+the allocator's missing traits.
+
+---
+diff --git a/media/codec2/vndk/C2AllocatorIon.cpp b/media/codec2/vndk/C2AllocatorIon.cpp
+index 582a993871..852e240b96 100644
+--- a/media/codec2/vndk/C2AllocatorIon.cpp
++++ b/media/codec2/vndk/C2AllocatorIon.cpp
+@@ -520,6 +520,11 @@ std::shared_ptr<const C2Allocator::Traits> C2AllocatorIon::getTraits() const {
+ void C2AllocatorIon::setUsageMapper(
+         const UsageMapperFn &mapper, uint64_t minUsage, uint64_t maxUsage, uint64_t blockSize) {
+     std::lock_guard<std::mutex> lock(mUsageMapperLock);
++    // Failed ION initialization leaves mTraits unset.
++    if (!mTraits) {
++        return;
++    }
++
+     mUsageMapperCache.clear();
+     mUsageMapperLru.clear();
+     mUsageMapper = mapper;
+diff --git a/media/codec2/vndk/C2Store.cpp b/media/codec2/vndk/C2Store.cpp
+--- a/media/codec2/vndk/C2Store.cpp
++++ b/media/codec2/vndk/C2Store.cpp
+@@ -400,6 +408,10 @@ std::shared_ptr<C2Allocator> C2PlatformAllocatorStoreImpl::fetchIonAllocator() {
+             componentStore = _mComponentStore;
+         }
+         allocator = std::make_shared<C2AllocatorIon>(C2PlatformAllocatorStore::ION);
++        // A failed ION open leaves the allocator without traits.
++        if (!allocator->getTraits()) {
++            return nullptr;
++        }
+         UseComponentStoreForIonAllocator(allocator, componentStore);
+         gIonAllocator = allocator;
+     }

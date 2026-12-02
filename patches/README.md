@@ -19,3 +19,5 @@ re-applied on the next `source build/envsetup.sh`.
 | packages/modules/Connectivity | 0001-netd-Keep-Android-17-traffic-accounting-on-5.4 | Android 17.0 skips both 5.4 traffic-accounting programs by API range, then netd aborts because the egress program is absent. Add Android 17.0 ranges for the existing 5.4 implementation. |
 | packages/modules/Connectivity | 0002-Skip-local-network-event-listener-without-ring-buffer | Avoid starting the local-network event listener when the kernel did not provide its BPF ring buffer. |
 | packages/modules/Connectivity | 0003-Skip-loopback-metrics-without-ring-buffer | Start loopback metrics only when the corresponding BPF ring buffer is present. |
+| frameworks/av | 0001-codec2-Reject-uninitialized-ION-allocators | Return an allocator error when ION cannot be opened, preventing crashes in clients such as SystemUI. |
+| frameworks/av | 0002-codec2-Fall-back-to-the-system-DMA-BUF-heap | Use the system heap for CPU-only buffers when the legacy Codec2 store does not support the DMA-BUF usage parameter. |
