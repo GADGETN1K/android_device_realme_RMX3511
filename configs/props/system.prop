@@ -1,1 +1,4 @@
 # system properties for RMX3511
+
+# The legacy graphics stack rejects the shader cache warm-up render target.
+service.sf.prime_shader_cache=0
