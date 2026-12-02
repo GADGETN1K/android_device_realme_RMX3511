@@ -18,6 +18,12 @@ _rmx3511_apply_patches() {
             echo "RMX3511 patches: $(dirname "$rel") is not a git project, skipping $(basename "$rel")"
             continue
         fi
+        # This patch targets AxionOS SystemUI. Other ROMs omit its observer.
+        if [[ "$rel" == frameworks/base/0001-SystemUI-ax-* &&
+              ! -f "$project/packages/SystemUI/src/com/android/systemui/ax/AxPlatformObservers.kt" ]]; then
+            continue
+        fi
+
         # Already applied? Match the commit subject first: a later patch that
         # touches the same lines makes the reverse check below fail even
         # though this one is in.
