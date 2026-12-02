@@ -2,3 +2,6 @@
 
 # The legacy graphics stack rejects the shader cache warm-up render target.
 service.sf.prime_shader_cache=0
+
+# Enable cross-window blur for SystemUI.
+ro.surface_flinger.supports_background_blur=true
