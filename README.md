@@ -1,21 +1,23 @@
-# realme C35 (RMX3511)
+# Device Tree for realme C35 (RMX3511)
 
-[![realme C35](https://fdn2.gsmarena.com/vv/bigpic/realme-c35.jpg)](https://www.gsmarena.com/realme_c35-pictures-11353.php)
+The realme C35 was released in 2022.
 
-## Device specifications
+## Spec Sheet
 
 | Feature | Specification |
 | :--- | :--- |
-| SoC | Unisoc Tiger T616 (12 nm) |
 | CPU | 2 × Cortex-A75 at up to 2.0 GHz, 6 × Cortex-A55 at up to 1.8 GHz |
+| Chipset | Unisoc Tiger T616 (12 nm) |
 | GPU | Arm Mali-G57 MC1 |
-| Memory | 4 or 6 GB LPDDR4X |
-| Storage | 64 or 128 GB UFS 2.2, expandable via microSD |
-| Display | 6.6-inch IPS LCD, 1080 × 2408, 60 Hz |
+| Memory | 4 GB / 6 GB LPDDR4X |
+| Shipped Software | Android 11, realme UI R Edition |
+| Storage | 64 GB / 128 GB UFS 2.2, expandable via microSD |
 | Battery | 5000 mAh (typical), 18 W wired charging |
-| Rear cameras | 50 MP main, macro, and monochrome cameras |
-| Front camera | 8 MP |
-| SIM | Dual nano-SIM |
-| Original OS | Android 11 (realme UI R Edition) |
+| Dimensions | 164.4 × 75.6 × 8.1 mm |
+| Display | 6.6 inches, 1080 × 2408, IPS LCD, 60 Hz |
+| Rear Camera | 50 MP f/1.8 (wide), macro, monochrome |
+| Front Camera | 8 MP f/2.0 |
 
-[realme C35 specifications](https://www.realme.com/in/realme-c35/specs)
+## Device Picture
+
+[![realme C35](https://fdn2.gsmarena.com/vv/bigpic/realme-c35.jpg)](https://www.gsmarena.com/realme_c35-pictures-11353.php)
