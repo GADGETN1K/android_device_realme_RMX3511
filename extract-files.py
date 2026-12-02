@@ -77,6 +77,15 @@ CODEC2_UNISOC_LIBS = (
 
 
 blob_fixups: blob_fixups_user_type = {
+    # Stock audio HIDL blobs use the pre-codec-provenance metadata layout.
+    (
+        'vendor/lib/hw/android.hardware.audio@7.0-impl.so',
+        'vendor/lib64/hw/android.hardware.audio@7.0-impl.so',
+        'vendor/lib/libsprdaudiohal@7.0.so',
+        'vendor/lib64/libsprdaudiohal@7.0.so',
+    ): blob_fixup().replace_needed(
+        'android.hardware.audio@7.0-util.so', 'android.hardware.audio@7.0-util_rmx3511.so'
+    ),
     # libbase dropped the explicit Join<vector<string>, char> instantiation
     # these S blobs import; compat/libbase_shim_rmx3511 provides it.
     (

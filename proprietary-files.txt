@@ -21,10 +21,16 @@ vendor/lib64/soundfx/libaudiopreprocessing.so
 # Audio-Hardware
 vendor/bin/hw/android.hardware.audio.service
 vendor/lib/hw/android.hardware.audio.effect@7.0-impl.so
-vendor/lib/hw/android.hardware.audio@7.0-impl.so
 vendor/lib/hw/audio.primary.ums9230.so
 vendor/lib64/hw/android.hardware.audio.effect@7.0-impl.so
+
+# Audio HAL ABI
+vendor/lib/android.hardware.audio@7.0-util.so:vendor/lib/android.hardware.audio@7.0-util_rmx3511.so;FIX_SONAME
+vendor/lib/hw/android.hardware.audio@7.0-impl.so
+vendor/lib/libsprdaudiohal@7.0.so
+vendor/lib64/android.hardware.audio@7.0-util.so:vendor/lib64/android.hardware.audio@7.0-util_rmx3511.so;FIX_SONAME
 vendor/lib64/hw/android.hardware.audio@7.0-impl.so
+vendor/lib64/libsprdaudiohal@7.0.so
 
 # Audio-configs
 vendor/etc/audio_params/sprd/audio_pga.xml
@@ -883,7 +889,6 @@ vendor/lib/libsprd_portrait_seg.so
 vendor/lib/libsprd_portrait_seg_adapter.so
 vendor/lib/libsprdaic.so
 vendor/lib/libsprdaifacebeauty.so
-vendor/lib/libsprdaudiohal@7.0.so
 vendor/lib/libsprdaudiohal_deathhandlerv7.so
 vendor/lib/libsprdaudiohalv7.so
 vendor/lib/libsprdbokeh.so
@@ -1127,7 +1132,6 @@ vendor/lib64/libsprd_portrait_seg.so
 vendor/lib64/libsprd_portrait_seg_adapter.so
 vendor/lib64/libsprdaic.so
 vendor/lib64/libsprdaifacebeauty.so
-vendor/lib64/libsprdaudiohal@7.0.so
 vendor/lib64/libsprdaudiohal_deathhandlerv7.so
 vendor/lib64/libsprdaudiohalv7.so
 vendor/lib64/libsprdbokeh.so
