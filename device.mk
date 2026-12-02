@@ -126,6 +126,7 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)/power \
     hardware/google/interfaces \
     hardware/google/pixel \
+    hardware/google/pixel/power-libperfmgr \
     hardware/lineage/interfaces/power-libperfmgr
 
 $(call soong_config_set,power_libperfmgr,mode_extension_lib,//$(LOCAL_PATH)/power:libperfmgr-ext-rmx3511)
