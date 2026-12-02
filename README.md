@@ -1,5 +1,7 @@
 # realme C35 (RMX3511)
 
+[![realme C35](https://fdn2.gsmarena.com/vv/bigpic/realme-c35.jpg)](https://www.gsmarena.com/realme_c35-pictures-11353.php)
+
 ## Device specifications
 
 | Feature | Specification |
